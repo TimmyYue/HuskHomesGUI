@@ -50,8 +50,10 @@ public class ListMenu<T extends SavedPosition> extends Menu {
     private final Type type;
     private final int pageNumber = 1;
 
+
     @NotNull
     public static ListMenu<Home> homes(@NotNull HuskHomesGui plugin, @NotNull List<Home> homes, @NotNull User owner) {
+
         return new ListMenu<>(plugin, homes, Type.HOME,
                 plugin.getLocales().getLocale("homes_menu_title", owner.getUsername()));
     }

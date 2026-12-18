@@ -10,7 +10,7 @@ website: 'https://william278.net/'
 commands:
   huskhomesgui:
     description: 'View HuskHomesGUI plugin information & reload configs'
-    usage: '/<command> <reload/about>'
+    usage: '/<command> <reload>'
     permission: 'huskhomesgui.command'
 
 permissions:

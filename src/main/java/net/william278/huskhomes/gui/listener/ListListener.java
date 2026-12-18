@@ -25,9 +25,12 @@ import net.william278.huskhomes.gui.HuskHomesGui;
 import net.william278.huskhomes.gui.menu.ListMenu;
 import net.william278.huskhomes.position.Home;
 import net.william278.huskhomes.user.OnlineUser;
+import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.jetbrains.annotations.NotNull;
+import org.bukkit.entity.Player;
+import org.geysermc.floodgate.api.FloodgateApi;
 
 public class ListListener implements Listener {
     private final HuskHomesGui plugin;
@@ -44,6 +47,14 @@ public class ListListener implements Listener {
         }
 
         event.setCancelled(true);
+        if (Bukkit.getPluginManager().isPluginEnabled("floodgate")
+                && FloodgateApi.getInstance().isFloodgatePlayer(onlineUser.getUuid())) {
+            Player player = Bukkit.getPlayer(onlineUser.getUuid());
+            if (player != null) {
+                player.performCommand("homegui");
+            }
+            return;
+        }
         final ListMenu<Home> menu;
         {
             menu = ListMenu.homes(plugin, event.getHomes(),
@@ -61,7 +72,14 @@ public class ListListener implements Listener {
         if (!(event.getListViewer() instanceof OnlineUser onlineUser)) {
             return;
         }
-
+        if (Bukkit.getPluginManager().isPluginEnabled("floodgate")
+                && FloodgateApi.getInstance().isFloodgatePlayer(onlineUser.getUuid())) {
+            Player player = Bukkit.getPlayer(onlineUser.getUuid());
+            if (player != null) {
+                player.performCommand("warpgui");
+            }
+            return;
+        }
         event.setCancelled(true);
         ListMenu.warps(plugin, event.getWarps()).show(onlineUser);
     }

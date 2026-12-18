@@ -57,12 +57,6 @@ public class ListMenu<T extends SavedPosition> extends Menu {
     }
 
     @NotNull
-    public static ListMenu<Home> publicHomes(@NotNull HuskHomesGui plugin, @NotNull List<Home> homes) {
-        return new ListMenu<>(plugin, homes, Type.PUBLIC_HOME,
-                plugin.getLocales().getLocale("public_homes_menu_title"));
-    }
-
-    @NotNull
     public static ListMenu<Warp> warps(@NotNull HuskHomesGui plugin, @NotNull List<Warp> warps) {
         return new ListMenu<>(plugin, warps, Type.WARP,
                 plugin.getLocales().getLocale("warps_menu_title"));
@@ -159,7 +153,7 @@ public class ListMenu<T extends SavedPosition> extends Menu {
 
                                 // Update the icon with the item on the cursor
                                 switch (type) {
-                                    case HOME, PUBLIC_HOME -> {
+                                    case HOME -> {
                                         if (player.getUniqueId().equals(((Home) position).getOwner().getUuid())) {
                                             if (!player.hasPermission(EDIT_HOME_PERMISSION)) {
                                                 return true;
@@ -187,7 +181,7 @@ public class ListMenu<T extends SavedPosition> extends Menu {
                                             return true;
                                         }
                                     }
-                                    case PUBLIC_HOME, HOME -> {
+                                    case HOME -> {
                                         if (position instanceof Home home) {
                                             if (!player.hasPermission(EDIT_HOME_PERMISSION)) {
                                                 return true;
@@ -209,11 +203,10 @@ public class ListMenu<T extends SavedPosition> extends Menu {
                     }
                     return true;
                 },
-
                 // home name
                 // Only use "item_name_public" for public home in home list
                 ((type == Type.HOME && ((Home) position).isPublic()) ?
-                        plugin.getLocales().getLocale("item_name_public", position.getName())
+                        plugin.getLocales().getLocale("item_public_name", position.getName())
                         : plugin.getLocales().getLocale("item_name", position.getName())),
 
                 // description
@@ -221,12 +214,6 @@ public class ListMenu<T extends SavedPosition> extends Menu {
                         plugin.getLocales().getLocale("item_description", textWrap(plugin, position.getMeta().getDescription()))
                         : plugin.getLocales().getLocale("item_description_blank")),
 
-                // player name
-                (position instanceof Home home ?
-                        type == Type.PUBLIC_HOME ?
-                                plugin.getLocales().getLocale("home_owner_name", home.getOwner().getUsername())
-                                : ""
-                        : ""),
 
                 // item_controls
                 (plugin.getSettings().camelCase() ?

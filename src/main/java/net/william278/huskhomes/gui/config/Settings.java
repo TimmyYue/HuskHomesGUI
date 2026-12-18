@@ -49,13 +49,11 @@ public class Settings {
     private int textWrapLength = 17;
 
     @YamlKey("menu.items.homes_filler")
-    private String homesFillerItem = "minecraft:orange_stained_glass_pane";
-    @YamlKey("menu.items.public_homes_filler")
-    private String publicHomesFillerItem = "minecraft:lime_stained_glass_pane";
+    private String homesFillerItem = "minecraft:gray_stained_glass_pane";
     @YamlKey("menu.items.warps_filler")
-    private String warpsFillerItem = "minecraft:cyan_stained_glass_pane";
+    private String warpsFillerItem = "minecraft:gray_stained_glass_pane";
     @YamlKey("menu.items.default_icon")
-    private String defaultIcon = "minecraft:stone";
+    private String defaultIcon = "minecraft:grass_block";
     @YamlKey("menu.icons.paginate_first_page")
     private String paginateFirstPage = "minecraft:spectral_arrow";
     @YamlKey("menu.icons.paginate_previous_page")
@@ -65,23 +63,21 @@ public class Settings {
     @YamlKey("menu.icons.paginate_last_page")
     private String paginateLastPage = "minecraft:spectral_arrow";
     @YamlKey("menu.icons.controls_icon")
-    private String controlsIcon = "minecraft:oak_sign";
+    private String controlsIcon = "minecraft:book";
 
     @YamlComment("Options for the home/warp editor GUI")
     @YamlKey("editor.icons.home_editor_filler")
-    private String homeEditorFillerIcon = "minecraft:lime_stained_glass_pane";
+    private String homeEditorFillerIcon = "minecraft:gray_stained_glass_pane";
     @YamlKey("editor.icons.warp_editor_filler")
-    private String warpEditorFillerIcon = "minecraft:lime_stained_glass_pane";
+    private String warpEditorFillerIcon = "minecraft:gray_stained_glass_pane";
     @YamlKey("editor.icons.back_button")
-    private String editorBackButtonIcon = "minecraft:orange_stained_glass_pane";
+    private String editorBackButtonIcon = "minecraft:paper";
     @YamlKey("editor.icons.edit_location_button")
-    private String editorEditLocationButtonIcon = "minecraft:oak_boat";
+    private String editorEditLocationButtonIcon = "minecraft:compass";
     @YamlKey("editor.icons.edit_name_button")
     private String editorEditNameButtonIcon = "minecraft:name_tag";
     @YamlKey("editor.icons.edit_description_button")
     private String editorEditDescriptionButtonIcon = "minecraft:writable_book";
-    @YamlKey("editor.icons.edit_privacy_button")
-    private String editorEditPrivacyButtonIcon = "minecraft:nether_star";
     @YamlKey("editor.icons.delete_button")
     private String editorDeleteButtonIcon = "minecraft:barrier";
 
@@ -113,11 +109,6 @@ public class Settings {
     @NotNull
     public Material getHomesFillerItem() {
         return getMaterial(homesFillerItem);
-    }
-
-    @NotNull
-    public Material getPublicHomesFillerItem() {
-        return getMaterial(publicHomesFillerItem);
     }
 
     @NotNull
@@ -183,11 +174,6 @@ public class Settings {
     @NotNull
     public Material getEditorEditDescriptionButtonIcon() {
         return getMaterial(editorEditDescriptionButtonIcon);
-    }
-
-    @NotNull
-    public Material getEditorEditPrivacyButtonIcon() {
-        return getMaterial(editorEditPrivacyButtonIcon);
     }
 
     @NotNull

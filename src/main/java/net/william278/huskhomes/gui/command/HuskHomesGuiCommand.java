@@ -20,7 +20,6 @@
 package net.william278.huskhomes.gui.command;
 
 import de.themoep.minedown.adventure.MineDown;
-import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.william278.desertwell.about.AboutMenu;
@@ -44,41 +43,20 @@ public class HuskHomesGuiCommand implements CommandExecutor, TabExecutor {
         this.aboutMenu = AboutMenu.builder().title(Component.text("HuskHomesGUI"))
                 .description(Component.text("Show HuskHomes homes and warps in a simple to use menu"))
                 .version(plugin.getPluginVersion())
-                .credits("Author",
-                        AboutMenu.Credit.of("William278").description("Click to visit website").url("https://william278.net"))
-                .credits("Contributors",
-                        AboutMenu.Credit.of("ApliNi").description("Code"))
-                .credits("Translators",
-                        AboutMenu.Credit.of("ApliNi").description("Simplified Chinese (zh-cn)"),
-                        AboutMenu.Credit.of("Revoolt").description("Spanish (es-es)"),
-                        AboutMenu.Credit.of("XeroLe1er").description("French (fr-fr)"))
-                .buttons(
-                        AboutMenu.Link.of("https://william278.net/docs/huskhomes/gui-add-on")
-                                .text("About").icon("⛏"),
-                        AboutMenu.Link.of("https://github.com/WiIIiam278/HuskHomesGUI/issues")
-                                .text("Issues").icon("❌").color(TextColor.color(0xff0000)),
-                        AboutMenu.Link.of("https://discord.gg/tVYhJfyDWG")
-                                .text("Discord").icon("⭐").color(TextColor.color(0x6773f5)))
                 .build();
     }
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
                              @NotNull String label, @NotNull String[] args) {
-        final Audience audience;
-        if (sender instanceof Player player) {
-            audience = plugin.getAudiences().player(player.getUniqueId());
-        } else {
-            audience = plugin.getAudiences().console();
-        }
 
         final String subCommand = args.length >= 1 ? args[0] : "";
         if (subCommand.equals("reload")) {
             plugin.reloadConfigFiles();
-            audience.sendMessage(new MineDown("[[HuskHomesGUI]](#00fb9a bold) [Reloaded config files!](#00fb9a)")
+            sender.sendMessage(new MineDown("[[HuskHomesGUI]](#00fb9a bold) [插件已重載](#00fb9a)")
                     .toComponent());
         } else {
-            audience.sendMessage(aboutMenu.toComponent());
+            sender.sendMessage(aboutMenu.toComponent());
         }
         return true;
     }
@@ -86,7 +64,7 @@ public class HuskHomesGuiCommand implements CommandExecutor, TabExecutor {
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                       @NotNull String label, @NotNull String[] args) {
-        return this.filter(List.of("reload", "about"), args);
+        return this.filter(List.of("reload"), args);
     }
 
     @NotNull

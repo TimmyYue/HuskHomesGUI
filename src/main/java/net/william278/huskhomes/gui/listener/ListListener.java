@@ -45,9 +45,7 @@ public class ListListener implements Listener {
 
         event.setCancelled(true);
         final ListMenu<Home> menu;
-        if (event.getIsPublicHomeList()) {
-            menu = ListMenu.publicHomes(plugin, event.getHomes());
-        } else {
+        {
             menu = ListMenu.homes(plugin, event.getHomes(),
                     event.getHomes().stream()
                             .findFirst()

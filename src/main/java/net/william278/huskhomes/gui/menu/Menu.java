@@ -108,13 +108,11 @@ public abstract class Menu {
      */
     protected enum Type {
         HOME,
-        PUBLIC_HOME,
         WARP;
 
         public Material getFillerMaterial(@NotNull Settings settings) {
             return switch (this) {
                 case HOME -> settings.getHomesFillerItem();
-                case PUBLIC_HOME -> settings.getPublicHomesFillerItem();
                 case WARP -> settings.getWarpsFillerItem();
             };
         }
